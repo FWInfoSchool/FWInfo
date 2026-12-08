@@ -7,6 +7,13 @@ let roomData = data.roomData || {};
 let records = data.records || [];
 let selectedRoom = '';
 
+const school_themes = {
+  IT: 'I',
+  BMA: 'M',
+  Aero: 'A',
+  Bio: 'B'
+};
+
 function init() {
   // Set up shared campus aliases just like the original file
   if (roomData.IT) roomData.BMA = roomData.IT;
@@ -25,7 +32,6 @@ function setupEventListeners() {
   $('school').addEventListener('change', updateUI);
   $('floor').addEventListener('change', updateUI);
   $('period').addEventListener('change', updateUI);
-
   $('searchBtn').addEventListener('click', runSearch);
   $('search').addEventListener('keyup', e => {
     if (e.key === 'Enter') runSearch();
@@ -47,6 +53,11 @@ function setupEventListeners() {
   });
 }
 
+function applySchoolTheme(school_selected) {
+  const themeToApply = school_themes[school_selected] || "default";
+  document.documentElement.setAttribute('data-theme', themeToApply);
+}
+
 function switchView(view) {
   document.querySelectorAll('.chip').forEach(c => {
     c.classList.toggle('active', c.dataset.view === view);
@@ -57,9 +68,13 @@ function switchView(view) {
   $('scanView').classList.toggle('hidden', view !== 'scan');
 }
 
+
 function updateUI() {
   const school = $('school').value;
   const floor = $('floor').value;
+
+  // set site theme to matching school's theme
+  applySchoolTheme(school)
 
   // Update map image & title
   if (maps[school] && maps[school][floor]) {
@@ -69,6 +84,7 @@ function updateUI() {
     $('mapImage').src = '';
     $('mapTitle').textContent = 'Floor map unavailable';
   }
+  
 
   renderRooms();
   if (selectedRoom) selectRoom(selectedRoom);
@@ -79,7 +95,6 @@ function renderRooms() {
   const floor = $('floor').value;
   const period = $('period').value;
   const query = $('search').value.trim().toLowerCase();
-
   const grid = $('roomGrid');
   grid.innerHTML = '';
 

@@ -4,8 +4,38 @@
   --line: #26364e;
   --text: #f4f7fb;
   --muted: #aab8ca;
-  --accent: #f07848;
+  --accent: #ffffff;
   --blue: #6ea8fe;
+  --bg-chip: #444444;
+}
+
+html[data-theme="D"] {
+  --accent: #ffffff;
+  --bg-chip: #797979;
+}
+
+/*IT theme*/
+html[data-theme="I"] {
+  --accent: #fd8a5c;
+  --bg-chip: #a95635;
+}
+
+/*bio theme*/
+html[data-theme="B"] {
+  --accent: #59f39e;
+  --bg-chip: #4ca06c;
+}
+
+/*aero theme*/
+html[data-theme="A"] {
+  --accent: #a4cdff;
+  --bg-chip: #4564a2;
+}
+
+/*BMA theme*/
+html[data-theme="M"] {
+  --accent: #6368ff;
+  --bg-chip: #535ab4;
 }
 
 @font-face {
@@ -26,6 +56,21 @@
   width: auto;
   display: block;
   object-fit: contain;
+  opacity: 0;
+}
+
+/*logo drop shadow*/
+.brand {
+  filter: drop-shadow(-2px 3px 3px var(--bg-chip));
+}
+
+/* the mask that allows me to change the logo color */
+.brand a {
+  display: inline-block;
+  background-color: var(--accent);
+
+  -webkit-mask: url('../assets/logo/logo-longer-cropped.png') no-repeat center / contain;
+  mask: url('../assets/logo/logo-longer-cropped.png') no-repeat center / contain;
 }
 
 body {
@@ -136,7 +181,7 @@ button.secondary {
 }
 
 .chip.active {
-  background: #593323;
+  background: var(--bg-chip);
   border-color: var(--accent);
 }
 
