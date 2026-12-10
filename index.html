@@ -55,15 +55,16 @@
       </div>
       <div class="searchrow">
         <input id="search" placeholder="Search teacher, room (e.g. I319), or subject" autocomplete="off">
-
+        <hr>
         <button id="searchBtn">Search</button>
       </div>
       <div class="chips">
-        <button class="chip active" data-view="rooms">Room directory</button>
-        <button class="chip" data-view="map">Floor map</button>
-        <button class="chip" data-view="schedule">Teacher schedule</button>
-        <button class="chip" data-view="scan">Scan QR</button>
+        <button class="chip active" data-view="rooms"><p>Room directory</p></button>
+        <button class="chip" data-view="map"><p>Floor Map</p></button>
+        <button class="chip" data-view="schedule"><p>Teacher Schedule</p></button>
+        <button class="chip" data-view="scan"><p>Scan QR</p></button>
       </div>
+      <hr>
       <p class="notice">Search by teacher name, classroom, or subject to find IT assignments from the teacher database.</p>
     </section>
 
@@ -117,13 +118,10 @@
       <div id="detail" class="muted">Choose a room from the directory or search above.</div>
     </section>
 
-    <!-- Database Info Section -->
-    <section class="panel">
-      <h2>IT teacher database</h2>
-      <p class="muted">Loaded from `ITInfo.json`. Search by teacher name, classroom, or subject to instantly view schedules across Periods 1–4.</p>
-    </section>
-
-    <div class="footer">FWInfo prototype · Built with modular JSON data & assets.</div>
+    <div class="footer">
+    Made by <span style="color: var(--armando);"><b>Armando Rosario</b></span>, <span style="color: var(--ayden);"><b>Ayden Gamble</b></span>, and <span style="color: var(--sadie);"><b>Sadie Hooper</b></span> for Capstone.
+    <br> <hr> 
+    FWInfo prototype · Built with modular JS data · Last updated Dec. 10, 2026 </div>
   </main>
 
     <!-- scripts and stuff -->

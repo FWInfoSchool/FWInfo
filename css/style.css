@@ -1,5 +1,6 @@
 :root {
   --bg: #0b1220;
+  --bg-shadow: #05050e80;
   --panel: #121d30;
   --line: #26364e;
   --text: #f4f7fb;
@@ -7,11 +8,9 @@
   --accent: #ffffff;
   --blue: #6ea8fe;
   --bg-chip: #444444;
-}
-
-html[data-theme="D"] {
-  --accent: #ffffff;
-  --bg-chip: #797979;
+  --armando: #fd8a5c;
+  --ayden: #59f39e;
+  --sadie: #a4cdff;
 }
 
 /*IT theme*/
@@ -29,7 +28,7 @@ html[data-theme="B"] {
 /*aero theme*/
 html[data-theme="A"] {
   --accent: #a4cdff;
-  --bg-chip: #4564a2;
+  --bg-chip: #457ea2;
 }
 
 /*BMA theme*/
@@ -81,9 +80,10 @@ body {
 }
 
 header {
-  padding: 22px max(18px, calc((100vw - 1080px) / 2));
+  padding: 25px max(30px, calc((100vw - 1080px) / 2));
   background: #101827;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 2px solid var(--line);
+  box-shadow: var(--bg-shadow) 0px 5px 10px;
 }
 
 .brand {
@@ -97,7 +97,7 @@ header {
 }
 
 header p {
-  margin: 4px 0 0;
+  margin: 0px 0 0;
   color: var(--muted);
 }
 
@@ -109,10 +109,11 @@ main {
 
 .panel {
   background: var(--panel);
-  border: 1px solid var(--line);
+  border: 2px solid var(--line);
   border-radius: 16px;
-  padding: 16px;
-  margin-bottom: 16px;
+  padding: 50px;
+  margin: 20px;
+  box-shadow: var(--bg-shadow) 0px 5px 5px;
 }
 
 .controls {
@@ -156,7 +157,7 @@ button.secondary {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  margin-top: 12px;
+  margin: 12px 0px 12px;
 }
 
 .searchrow input {
@@ -167,8 +168,11 @@ button.secondary {
 .chips {
   display: flex;
   gap: 8px;
-  flex-wrap: wrap;
-  margin-top: 12px;
+  flex-wrap: nowrap;
+  padding: 30px 20px 30px;
+  border-radius: 12px;
+  border: 2px solid var(--line);
+  box-shadow: var(--bg-shadow) 0px 5px 10px;
 }
 
 .chip {
@@ -178,6 +182,11 @@ button.secondary {
   border-radius: 999px;
   padding: 7px 12px;
   cursor: pointer;
+}
+
+.chip p {
+  margin: 5px 0px;
+  text-shadow: 0px 1px 3px var(--bg-shadow);
 }
 
 .chip.active {
@@ -224,16 +233,17 @@ h3 {
 .roomgrid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(115px, 1fr));
-  gap: 8px;
+  gap: 5px;
 }
 
 .room {
   background: #0c1525;
   border: 1px solid var(--line);
   border-radius: 11px;
-  padding: 11px;
-  text-align: left;
+  padding: 15px 10px 15px;
+  text-align: center;
   color: var(--text);
+  box-shadow: var(--bg-shadow) 0px 5px 10px;
 }
 
 .room strong {
@@ -282,7 +292,6 @@ h3 {
 .notice {
   font-size: 13px;
   color: var(--muted);
-  margin-top: 10px;
 }
 
 .admin {
@@ -297,7 +306,26 @@ h3 {
   color: var(--muted);
   font-size: 12px;
   text-align: center;
-  padding: 10px 0 30px;
+  padding: 40px 0 40px;
+}
+
+hr {
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+
+.footer hr {
+  width: 450px;
+}
+
+.panel hr {
+  margin: 25px 0px 20px;
+  width: 100%;
+}
+
+.searchrow hr {
+  margin: 20px 0px 20px;
+  width: 100%;
 }
 
 .hidden {
@@ -312,9 +340,12 @@ h3 {
     flex-direction: column;
   }
   .panel {
-    padding: 13px;
+    padding: 30px;
+  }
+  .chips {
+    flex-wrap: wrap;
   }
   main {
-    padding: 12px;
+    padding: 13px;
   }
 }
